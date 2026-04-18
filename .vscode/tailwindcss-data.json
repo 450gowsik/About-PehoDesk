@@ -1,0 +1,41 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@apply",
+      "description": "Inline Tailwind utility classes into a custom CSS rule."
+    },
+    {
+      "name": "@config",
+      "description": "Load a legacy Tailwind configuration file."
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Register a custom variant that can be used like built-in Tailwind variants."
+    },
+    {
+      "name": "@plugin",
+      "description": "Load a legacy Tailwind plugin."
+    },
+    {
+      "name": "@reference",
+      "description": "Reference another stylesheet so Tailwind can reuse its theme, utilities, and variants."
+    },
+    {
+      "name": "@source",
+      "description": "Add extra files or folders to Tailwind's content detection."
+    },
+    {
+      "name": "@theme",
+      "description": "Define design tokens such as colors, fonts, and spacing for Tailwind."
+    },
+    {
+      "name": "@utility",
+      "description": "Define a custom utility that Tailwind can expand like built-in utilities."
+    },
+    {
+      "name": "@variant",
+      "description": "Wrap a rule in an existing Tailwind variant."
+    }
+  ]
+}
