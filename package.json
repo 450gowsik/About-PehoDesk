@@ -28,6 +28,7 @@
 			"@prisma/client",
 			"@prisma/engines",
 			"@swc/core",
+			"esbuild",
 			"prisma",
 			"prisma-zod-generator",
 			"sharp"

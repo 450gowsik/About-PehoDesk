@@ -1,6 +1,7 @@
 import { config } from "@repo/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { getOrganizationList, getSession } from "@saas/auth/lib/server";
+import { AppWrapper } from "@saas/shared/components/AppWrapper";
 import { orpcClient } from "@shared/lib/orpc-client";
 import { attemptAsync } from "es-toolkit";
 import { redirect } from "next/navigation";
@@ -68,5 +69,5 @@ export default async function Layout({ children }: PropsWithChildren) {
 		}
 	}
 
-	return children;
+	return <AppWrapper>{children}</AppWrapper>;
 }

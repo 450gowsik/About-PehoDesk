@@ -74,7 +74,10 @@
 			"accountSettings": "Account settings",
 			"admin": "Admin",
 			"aiChatbot": "AI Chatbot",
+			"inventory": "Inventory",
+			"orders": "Orders",
 			"organizationSettings": "Organization settings",
+			"shipments": "Shipments",
 			"start": "Start"
 		},
 		"userMenu": {

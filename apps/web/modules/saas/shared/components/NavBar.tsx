@@ -7,9 +7,13 @@ import { Logo } from "@shared/components/Logo";
 import { cn } from "@ui/lib";
 import {
 	BotMessageSquareIcon,
+	BoxesIcon,
+	BellIcon,
 	ChevronRightIcon,
 	HomeIcon,
+	PackageIcon,
 	SettingsIcon,
+	TruckIcon,
 	UserCog2Icon,
 	UserCogIcon,
 } from "lucide-react";
@@ -44,6 +48,30 @@ export function NavBar() {
 				: "/app/chatbot",
 			icon: BotMessageSquareIcon,
 			isActive: pathname.includes("/chatbot"),
+		},
+		{
+			label: t("app.menu.orders"),
+			href: activeOrganization
+				? `/app/${activeOrganization.slug}/orders`
+				: "/app/orders",
+			icon: PackageIcon,
+			isActive: pathname.includes("/orders"),
+		},
+		{
+			label: t("app.menu.shipments"),
+			href: activeOrganization
+				? `/app/${activeOrganization.slug}/shipments`
+				: "/app/shipments",
+			icon: TruckIcon,
+			isActive: pathname.includes("/shipments"),
+		},
+		{
+			label: t("app.menu.inventory"),
+			href: activeOrganization
+				? `/app/${activeOrganization.slug}/inventory`
+				: "/app/inventory",
+			icon: BoxesIcon,
+			isActive: pathname.includes("/inventory"),
 		},
 		...(activeOrganization && isOrganizationAdmin
 			? [
@@ -125,11 +153,20 @@ export function NavBar() {
 						className={cn(
 							"mr-0 ml-auto flex items-center justify-end gap-4",
 							{
-								"md:hidden": useSidebarLayout,
+								"md:flex-col md:items-end": useSidebarLayout,
 							},
 						)}
 					>
-						<UserMenu />
+						<button
+							type="button"
+							className="relative p-2 text-muted-foreground hover:text-foreground"
+						>
+							<BellIcon className="size-5" />
+							<span className="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary" />
+						</button>
+						<div className={cn({ "md:hidden": useSidebarLayout })}>
+							<UserMenu />
+						</div>
 					</div>
 				</div>
 

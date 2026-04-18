@@ -72,9 +72,12 @@
 	"app": {
 		"menu": {
 			"accountSettings": "Kontoeinstellungen",
-			"admin": "Administration",
-			"aiChatbot": "AI Chatbot",
+			"admin": "Admin",
+			"aiChatbot": "AI-Chatbot",
+			"inventory": "Inventar",
+			"orders": "Bestellungen",
 			"organizationSettings": "Organisationseinstellungen",
+			"shipments": "Sendungen",
 			"start": "Start"
 		},
 		"userMenu": {

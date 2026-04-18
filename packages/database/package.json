@@ -25,6 +25,9 @@
 		"push": "dotenv -c -e ../../.env -- prisma db push",
 		"migrate": "dotenv -c -e ../../.env -- prisma migrate dev",
 		"studio": "dotenv -c -e ../../.env -- prisma studio",
+		"db:push": "dotenv -c -e ../../.env -- drizzle-kit push --config=drizzle/drizzle.config.ts",
+		"db:studio": "dotenv -c -e ../../.env -- drizzle-kit studio --config=drizzle/drizzle.config.ts",
+		"db:generate": "dotenv -c -e ../../.env -- drizzle-kit generate --config=drizzle/drizzle.config.ts",
 		"type-check": "tsc --noEmit"
 	},
 	"types": "./**/.tsx",

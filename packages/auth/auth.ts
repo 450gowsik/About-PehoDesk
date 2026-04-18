@@ -13,13 +13,14 @@ import { sendEmail } from "@repo/mail";
 import { cancelSubscription } from "@repo/payments";
 import { getBaseUrl } from "@repo/utils";
 import { betterAuth } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
 	admin,
 	createAuthMiddleware,
 	magicLink,
 	openAPI,
 	organization,
+	role,
 	twoFactor,
 	username,
 } from "better-auth/plugins";
@@ -41,8 +42,8 @@ export const auth = betterAuth({
 	baseURL: appUrl,
 	trustedOrigins: [appUrl],
 	appName: config.appName,
-	database: prismaAdapter(db, {
-		provider: "postgresql",
+	database: drizzleAdapter(db, {
+		provider: "pg",
 	}),
 	advanced: {
 		database: {
@@ -222,6 +223,23 @@ export const auth = betterAuth({
 			},
 		}),
 		organization({
+			roles: {
+				super_admin: role({
+					organization: ["update", "delete"],
+					member: ["create", "read", "update", "delete"],
+					invitation: ["create", "read", "update", "delete"],
+				}),
+				operations_manager: role({
+					organization: ["read"],
+					member: ["create", "read", "update", "delete"],
+					invitation: ["create", "read", "update", "delete"],
+				}),
+				warehouse_staff: role({
+					organization: ["read"],
+					member: ["read"],
+					invitation: ["read"],
+				}),
+			},
 			sendInvitationEmail: async (
 				{ email, id, organization },
 				request,
